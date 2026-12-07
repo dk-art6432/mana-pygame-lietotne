@@ -1,3 +1,3 @@
 # mana-pygame-lietotne
-Dāgs Kivlenieks 10.c
+~Dāgs Kivlenieks 10.c~
 Sākums manam projektam
