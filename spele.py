@@ -55,14 +55,15 @@ while darbojas:
         speletajs.x += ATRUMS
     if taustini[pygame.K_w] and speletajs.top > 0:
         speletajs.y -= ATRUMS
-    if taustini[pygame.K_s] and speletajs.bottom < AUGSTUMS:
+    if not speletajs.colliderect(zeme):
         speletajs.y += ATRUMS
+
 
     # C) Sadursmes pārbaude: vai spēlētājs pieskārās monētai?
     if speletajs.colliderect(moneta):
         punkti += 1
         moneta.x = random.randint(20, PLATUMS - 45)
-        moneta.y = random.randint(50, AUGSTUMS - 45)
+        moneta.y = random.randint(150, AUGSTUMS - 45)
 
     # D) Zīmēšana uz ekrāna
     ekrans.fill(FONA_KRASA)
@@ -71,10 +72,9 @@ while darbojas:
     pygame.draw.rect(ekrans, ZEMES_KRASA, zeme)
 
 
-    teksts = fonts.render(f"Punkti: {punkti}", True, TEKSTA_KRASA)
+    teksts = fonts.render(f"Punkti: {punkti}                move:w,a,s,d", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
 
     pygame.display.flip()
     pulkstenis.tick(60)  # 60 kadri sekundē (FPS)
-
 pygame.quit()
