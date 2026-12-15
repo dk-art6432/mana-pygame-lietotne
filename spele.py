@@ -33,7 +33,7 @@ pulkstenis = pygame.time.Clock()
 fonts = pygame.font.SysFont("Arial", 24, bold=True)
 
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
-speletajs = pygame.Rect(280, 180, 40, 40)
+speletajs = pygame.Rect(280, 0, 40, 40)
 moneta = pygame.Rect(random.randint(20, PLATUMS - 45), random.randint(50, AUGSTUMS - 45), 25, 25)
 zeme = pygame.Rect(0, 399, 600, 50)
 punkti = 0
@@ -60,7 +60,7 @@ while darbojas:
 
     
     if speletajs.colliderect(zeme):
-        speletajs.y = 0
+        pygame.quit()
 
 
 
