@@ -22,9 +22,9 @@ MONETAS_KRASA = (255, 215, 0)    # Zelta monēta
 TEKSTA_KRASA = (255, 255, 255)   # Balts teksts
 ZEMES_KRASA = (0, 0, 0)
 ATRUMS = 5                       # Spēlētāja kustības ātrums
-ZEMES_AUGSTUMS = 100
+ZEMES_AUGSTUMS = 1
 ZEMES_PLATUMS = PLATUMS
-
+GAME_OVER = False
 
 # --- 2. LOGA UN OBJEKTU IZVEIDE ---
 ekrans = pygame.display.set_mode((PLATUMS, AUGSTUMS))
@@ -35,7 +35,7 @@ fonts = pygame.font.SysFont("Arial", 24, bold=True)
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
 speletajs = pygame.Rect(280, 180, 40, 40)
 moneta = pygame.Rect(random.randint(20, PLATUMS - 45), random.randint(50, AUGSTUMS - 45), 25, 25)
-zeme = pygame.Rect(0, 350, 600, 50)
+zeme = pygame.Rect(0, 399, 600, 50)
 punkti = 0
 
 
@@ -53,10 +53,15 @@ while darbojas:
         speletajs.x -= ATRUMS
     if taustini[pygame.K_d] and speletajs.right < PLATUMS:
         speletajs.x += ATRUMS
-    if taustini[pygame.K_w] and speletajs.top > 0:
+    if taustini[pygame.K_SPACE] and speletajs.top > 0:
         speletajs.y -= ATRUMS
-    if not speletajs.colliderect(zeme):
+    else:
         speletajs.y += ATRUMS
+
+    
+    if speletajs.colliderect(zeme):
+        speletajs.y = 0
+
 
 
     # C) Sadursmes pārbaude: vai spēlētājs pieskārās monētai?
@@ -72,7 +77,7 @@ while darbojas:
     pygame.draw.rect(ekrans, ZEMES_KRASA, zeme)
 
 
-    teksts = fonts.render(f"Punkti: {punkti}                move:w,a,s,d", True, TEKSTA_KRASA)
+    teksts = fonts.render(f"Punkti: {punkti}                move:a, d, space", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
 
     pygame.display.flip()
