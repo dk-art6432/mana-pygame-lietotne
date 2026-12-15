@@ -23,6 +23,9 @@ ekrans = pygame.display.set_mode((PLATUMS, AUGSTUMS))
 pygame.display.set_caption("Monētu vācējs v0.1")
 pulkstenis = pygame.time.Clock()
 fonts = pygame.font.SysFont("Arial", 24, bold=True)
+moneta_attels = pygame.image.load("sprite.png")
+moneta_attels = pygame.transform.scale(moneta_attels, (40, 40))
+
 
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
 speletajs = pygame.Rect(280, 0, 40, 40)
@@ -63,7 +66,6 @@ while darbojas:
     # Zīmēšana uz ekrāna
     ekrans.fill(FONA_KRASA)
     pygame.draw.rect(ekrans, SPELETAJA_KRASA, speletajs)
-    pygame.draw.ellipse(ekrans, MONETAS_KRASA, moneta)
     pygame.draw.rect(ekrans, ZEMES_KRASA, zeme)
 
 
@@ -71,6 +73,7 @@ while darbojas:
     teksts2 = fonts.render(f"Pieskatiries zemei = zaudē", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
     ekrans.blit(teksts2, (15, 50))
+    ekrans.blit(moneta_attels, (moneta.x, moneta.y))
 
     pygame.display.flip()
     pulkstenis.tick(60)  # 60 kadri sekundē (FPS)
