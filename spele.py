@@ -67,8 +67,10 @@ while darbojas:
     pygame.draw.rect(ekrans, ZEMES_KRASA, zeme)
 
 
-    teksts = fonts.render(f"Punkti: {punkti}                move:a, d, space", True, TEKSTA_KRASA)
+    teksts = fonts.render(f"Punkti: {punkti}         move:a, d, space", True, TEKSTA_KRASA)
+    teksts2 = fonts.render(f"Pieskatiries zemei = zaudē", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
+    ekrans.blit(teksts2, (15, 50))
 
     pygame.display.flip()
     pulkstenis.tick(60)  # 60 kadri sekundē (FPS)
