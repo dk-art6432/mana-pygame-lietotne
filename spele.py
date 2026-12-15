@@ -1,11 +1,3 @@
-# ==============================================================================
-# MONĒTU VĀCĒJS v0.1 (Sākuma spēle 10. klasei ar Pygame)
-# ==============================================================================
-# Pirms palaišanas terminālī uzinstalē pygame:
-#     python -m pip install pygame
-# Vadība: bultiņu taustiņi (← ↑ ↓ →). Mērķis: savākt dzeltenās monētas!
-# ==============================================================================
-
 import pygame
 import random
 
@@ -20,7 +12,7 @@ FONA_KRASA = (25, 30, 45)        # Tumši zils fons (R, G, B)
 SPELETAJA_KRASA = (50, 200, 120) # Zaļš spēlētājs
 MONETAS_KRASA = (255, 215, 0)    # Zelta monēta
 TEKSTA_KRASA = (255, 255, 255)   # Balts teksts
-ZEMES_KRASA = (0, 0, 0)
+ZEMES_KRASA = (0, 0, 0)          # Melna krāsa
 ATRUMS = 5                       # Spēlētāja kustības ātrums
 ZEMES_AUGSTUMS = 1
 ZEMES_PLATUMS = PLATUMS
@@ -42,35 +34,33 @@ punkti = 0
 # --- 3. GALVENAIS SPĒLES CIKLS ---
 darbojas = True
 while darbojas:
-    # A) Notikumu pārbaude (loga aizvēršana)
+    # Notikumu pārbaude (loga aizvēršana)
     for notikums in pygame.event.get():
         if notikums.type == pygame.QUIT:
             darbojas = False
 
-    # B) Spēlētāja kustība ar bultiņām (un loga robežu pārbaude)
+    # Spēlētāja kustība
     taustini = pygame.key.get_pressed()
     if taustini[pygame.K_a] and speletajs.left > 0:
         speletajs.x -= ATRUMS
     if taustini[pygame.K_d] and speletajs.right < PLATUMS:
         speletajs.x += ATRUMS
+
+    # Iešana uz augšu ar SPACE pogu
     if taustini[pygame.K_SPACE] and speletajs.top > 0:
         speletajs.y -= ATRUMS
     else:
         speletajs.y += ATRUMS
 
-    
-    if speletajs.colliderect(zeme):
-        pygame.quit()
 
 
-
-    # C) Sadursmes pārbaude: vai spēlētājs pieskārās monētai?
+    # Sadursmes pārbaude: vai spēlētājs pieskārās monētai?
     if speletajs.colliderect(moneta):
         punkti += 1
         moneta.x = random.randint(20, PLATUMS - 45)
         moneta.y = random.randint(150, AUGSTUMS - 45)
 
-    # D) Zīmēšana uz ekrāna
+    # Zīmēšana uz ekrāna
     ekrans.fill(FONA_KRASA)
     pygame.draw.rect(ekrans, SPELETAJA_KRASA, speletajs)
     pygame.draw.ellipse(ekrans, MONETAS_KRASA, moneta)
@@ -82,4 +72,12 @@ while darbojas:
 
     pygame.display.flip()
     pulkstenis.tick(60)  # 60 kadri sekundē (FPS)
+    
+    
+    
+    # Zaudēšanas kondīcija
+    if speletajs.colliderect(zeme):
+        pygame.quit()
+
+
 pygame.quit()
